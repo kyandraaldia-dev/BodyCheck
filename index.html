@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyCheck - Kalkulator BMI</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1><i class="fa-solid fa-heart-pulse"></i> BodyCheck</h1>
+        <p class="subtitle">Kalkulator Body Mass Index (BMI)</p>
+
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan nama">
+        </div>
+
+        <div class="row">
+
+            <div class="form-group">
+                <label>Usia</label>
+                <input type="number" id="usia" placeholder="Tahun">
+            </div>
+
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+
+                <select id="jk">
+                    <option value="">Pilih</option>
+                    <option>Laki-laki</option>
+                    <option>Perempuan</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="form-group">
+                <label>Berat Badan (kg)</label>
+                <input type="number" id="berat">
+            </div>
+
+            <div class="form-group">
+                <label>Tinggi Badan (cm)</label>
+                <input type="number" id="tinggi">
+            </div>
+
+        </div>
+
+        <div class="button-group">
+            <button class="btn hitung" onclick="hitungBMI()">
+                <i class="fa-solid fa-calculator"></i>
+                Hitung BMI
+            </button>
+
+            <button class="btn reset" onclick="resetData()">
+                <i class="fa-solid fa-rotate"></i>
+                Reset
+            </button>
+        </div>
+
+    </div>
+
+    <div class="card hasil-card">
+
+        <h2>Hasil Perhitungan</h2>
+
+        <div class="hasil-item">
+            <span>Nama</span>
+            <strong id="hasilNama">-</strong>
+        </div>
+
+        <div class="hasil-item">
+            <span>Usia</span>
+            <strong id="hasilUsia">-</strong>
+        </div>
+
+        <div class="hasil-item">
+            <span>Jenis Kelamin</span>
+            <strong id="hasilJK">-</strong>
+        </div>
+
+        <div class="hasil-item">
+            <span>Nilai BMI</span>
+            <strong id="nilaiBMI">-</strong>
+        </div>
+
+        <div class="hasil-item">
+            <span>Kategori</span>
+            <strong id="kategori">-</strong>
+        </div>
+
+        <div class="hasil-item">
+            <span>Berat Ideal</span>
+            <strong id="ideal">-</strong>
+        </div>
+
+        <div class="hasil-item">
+            <span>Status</span>
+            <strong id="status">-</strong>
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-bar" id="progressBar">
+                0%
+            </div>
+
+        </div>
+
+        <div class="tips">
+
+            <h3>Saran</h3>
+
+            <ul id="tipsList">
+                <li>Silakan isi data terlebih dahulu.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    BodyCheck v1.0 <br>
+    Developed by <b>Rafid Endra Putra</b>
+
+</footer>
+
+<script>
+
+function hitungBMI(){
+
+    const nama = document.getElementById("nama").value;
+    const usia = document.getElementById("usia").value;
+    const jk = document.getElementById("jk").value;
+    const berat = parseFloat(document.getElementById("berat").value);
+    let tinggi = parseFloat(document.getElementById("tinggi").value);
+
+    if(nama==="" || usia==="" || jk==="" || isNaN(berat) || isNaN(tinggi)){
+        alert("Lengkapi semua data!");
+        return;
+    }
+
+    tinggi /=100;
+
+    const bmi = berat/(tinggi*tinggi);
+
+    let kategori="";
+    let status="";
+    let warna="";
+    let tips=[];
+
+    if(bmi<18.5){
+
+        kategori="Berat Badan Kurang";
+        status="Perlu meningkatkan berat badan.";
+        warna="#03A9F4";
+
+        tips=[
+            "Perbanyak makanan bergizi.",
+            "Konsumsi protein lebih banyak.",
+            "Olahraga secara rutin."
+        ];
+
+    }
+
+    else if(bmi<25){
+
+        kategori="Normal";
+        status="Berat badan ideal.";
+        warna="#4CAF50";
+
+        tips=[
+            "Pertahankan pola makan.",
+            "Olahraga minimal 3x seminggu.",
+            "Istirahat yang cukup."
+        ];
+
+    }
+
+    else if(bmi<30){
+
+        kategori="Kelebihan Berat Badan";
+        status="Mulai mengontrol berat badan.";
+        warna="#FFC107";
+
+        tips=[
+            "Kurangi makanan manis.",
+            "Perbanyak olahraga.",
+            "Minum air putih."
+        ];
+
+    }
+
+    else{
+
+        kategori="Obesitas";
+        status="Segera lakukan pola hidup sehat.";
+        warna="#F44336";
+
+        tips=[
+            "Konsultasikan ke tenaga kesehatan.",
+            "Kurangi makanan berlemak.",
+            "Rutin berolahraga."
+        ];
+
+    }
+
+    const idealMin=(18.5*tinggi*tinggi).toFixed(1);
+    const idealMax=(24.9*tinggi*tinggi).toFixed(1);
+
+    document.getElementById("hasilNama").innerHTML=nama;
+    document.getElementById("hasilUsia").innerHTML=usia+" Tahun";
+    document.getElementById("hasilJK").innerHTML=jk;
+    document.getElementById("nilaiBMI").innerHTML=bmi.toFixed(1);
+    document.getElementById("kategori").innerHTML=kategori;
+    document.getElementById("status").innerHTML=status;
+    document.getElementById("ideal").innerHTML=idealMin+" - "+idealMax+" kg";
+
+    const bar=document.getElementById("progressBar");
+
+    let persen=(bmi/40)*100;
+
+    if(persen>100) persen=100;
+
+    bar.style.width=persen+"%";
+    bar.style.background=warna;
+    bar.innerHTML=bmi.toFixed(1);
+
+    let html="";
+
+    tips.forEach(function(item){
+        html+="<li>"+item+"</li>";
+    });
+
+    document.getElementById("tipsList").innerHTML=html;
+
+}
+
+function resetData(){
+
+    document.getElementById("nama").value="";
+    document.getElementById("usia").value="";
+    document.getElementById("jk").selectedIndex=0;
+    document.getElementById("berat").value="";
+    document.getElementById("tinggi").value="";
+
+    document.getElementById("hasilNama").innerHTML="-";
+    document.getElementById("hasilUsia").innerHTML="-";
+    document.getElementById("hasilJK").innerHTML="-";
+    document.getElementById("nilaiBMI").innerHTML="-";
+    document.getElementById("kategori").innerHTML="-";
+    document.getElementById("status").innerHTML="-";
+    document.getElementById("ideal").innerHTML="-";
+
+    document.getElementById("progressBar").style.width="0%";
+    document.getElementById("progressBar").innerHTML="0%";
+
+    document.getElementById("tipsList").innerHTML="<li>Silakan isi data terlebih dahulu.</li>";
+
+}
+
+document.addEventListener("keydown",function(e){
+
+    if(e.key==="Enter"){
+        hitungBMI();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

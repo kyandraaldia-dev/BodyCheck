@@ -1,0 +1,256 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4F46E5,#2563EB);
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    color:white;
+}
+
+.card h1{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#E5E7EB;
+    margin-bottom:25px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+    flex:1;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+    font-size:15px;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+}
+
+input,
+select{
+    width:100%;
+    height:50px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    padding:0 15px;
+    font-size:16px;
+    background:rgba(255,255,255,.15);
+    color:white;
+}
+
+input::placeholder{
+    color:#ddd;
+}
+
+select option{
+    color:black;
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:10px;
+}
+
+.btn{
+    flex:1;
+    height:52px;
+    border:none;
+    border-radius:12px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+    color:white;
+    font-weight:600;
+}
+
+.btn i{
+    margin-right:8px;
+}
+
+.hitung{
+    background:#22C55E;
+}
+
+.hitung:hover{
+    background:#16A34A;
+    transform:translateY(-3px);
+}
+
+.reset{
+    background:#EF4444;
+}
+
+.reset:hover{
+    background:#DC2626;
+    transform:translateY(-3px);
+}
+
+.hasil-card h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.hasil-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 15px;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+}
+
+.hasil-item span{
+    color:#E5E7EB;
+}
+
+.hasil-item strong{
+    color:#fff;
+}
+
+.progress{
+    width:100%;
+    height:28px;
+    background:rgba(255,255,255,.15);
+    border-radius:30px;
+    overflow:hidden;
+    margin:25px 0;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#22C55E;
+    color:white;
+    font-weight:bold;
+    transition:.6s;
+    border-radius:30px;
+}
+
+.tips{
+    background:rgba(255,255,255,.08);
+    padding:20px;
+    border-radius:15px;
+}
+
+.tips h3{
+    margin-bottom:12px;
+}
+
+.tips ul{
+    padding-left:20px;
+}
+
+.tips li{
+    margin-bottom:8px;
+    line-height:1.6;
+}
+
+footer{
+    margin-top:30px;
+    color:white;
+    text-align:center;
+    font-size:15px;
+    opacity:.9;
+}
+
+footer b{
+    color:#FFD54F;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    transition:.3s;
+}
+
+input:focus,
+select:focus{
+    border:2px solid #60A5FA;
+}
+
+@media(max-width:900px){
+
+.container{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:600px){
+
+body{
+
+    padding:15px;
+
+}
+
+.card{
+
+    padding:20px;
+
+}
+
+.row{
+
+    flex-direction:column;
+
+}
+
+.button-group{
+
+    flex-direction:column;
+
+}
+
+.card h1{
+
+    font-size:28px;
+
+}
+
+}
